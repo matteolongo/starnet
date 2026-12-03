@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions, approvals &amp; reach — StarNet Docs</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="docs.css?v=20260913-brand-nav">
+</head>
+<body class="docs-page" data-group="Station &amp; agents" data-group-id="station" data-kind="Reference" data-title="Permissions, approvals &amp; reach">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="crt-scan" aria-hidden="true"></div>
+<div class="crt-vignette" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../index.html" aria-label="StarNet home"><img src="../assets/starnet-logo-small.png" alt="StarNet" width="355" height="60"></a>
+  <nav class="topnav" aria-label="Site">
+    <a href="../index.html#station">Product</a>
+    <a href="index.html" class="on">Docs</a>
+    <a href="../market.html">Skills</a>
+    <a href="../maps.html">Maps</a>
+    <a href="../pricing.html" data-pricing-link>Pricing</a>
+    <a href="https://github.com/androoAGI/starnet" target="_blank" rel="noopener">GitHub<svg class="nav-external" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </nav>
+  <span class="topbar-right">
+    <a href="help.html">Help</a>
+    <a class="nav-download" href="../index.html#download">Download &darr;</a>
+  </span>
+</header>
+
+<div class="docs-shell">
+  <aside class="docs-side" id="docs-side">
+    <div class="side-home">Documentation</div>
+    <div class="side-search"><label class="sr-only" for="docs-search">Search docs</label><input id="docs-search" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false"><kbd class="search-key" aria-hidden="true">/</kbd><div class="ss-results" id="docs-results" hidden></div><span id="docs-search-status" class="sr-only" role="status" aria-live="polite"></span></div>
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-nav">Browse documentation</button>
+    <nav id="side-nav" class="side-nav" aria-label="Docs">
+      <div class="side-quick">
+      <a href="index.html">Docs overview</a>
+      <a href="guides/index.html">Step-by-step guides</a>
+      </div>
+      <p class="side-label">Browse topics</p>
+    <details class="side-group">
+    <summary class="side-title">Start here</summary>
+    <a href="getting-started.html">Install &amp; first task</a>
+    <a href="providers.html">Models &amp; providers</a>
+    </details>
+    <details class="side-group" open>
+    <summary class="side-title">Station &amp; agents</summary>
+    <a href="station.html">Station &amp; capabilities</a>
+    <a href="guides/crew.html">Set up your crew</a>
+    <a href="agents.html">Agents, teams &amp; voice</a>
+    <a href="permissions.html" class="active" aria-current="page">Permissions, approvals &amp; reach</a>
+    <a href="guides/goals.html">Goals, quests &amp; XP</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Conveyor workflows</summary>
+    <a href="guides/first-line.html">Build your first workflow</a>
+    <a href="guides/conveyors.html">Conveyor basics</a>
+    <a href="guides/filter.html">Filter &amp; route work</a>
+    <a href="guides/splitter-joiner.html">Split &amp; combine results</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Repeat &amp; automate</summary>
+    <a href="guides/routines.html">Create repeatable work</a>
+    <a href="skills.html">Skills &amp; routines reference</a>
+    <a href="guides/night-shift.html">Set up autonomy</a>
+    <a href="autonomy.html">Autonomy controls</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Connect your tools</summary>
+    <a href="connect-a-platform.html">Connect a service</a>
+    <a href="guides/channels.html">Messaging channels</a>
+    <a href="connectors.html">Connectors &amp; MCP reference</a>
+    <a href="migrating.html">From OpenClaw or Hermes</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Troubleshooting &amp; help</summary>
+    <a href="help.html">Help center</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="shortcuts.html">Keyboard shortcuts</a>
+    <a href="glossary.html">Glossary</a>
+    </details>
+    </nav>
+  </aside>
+  <main class="docs-main" id="main-content" tabindex="-1">
+<h1>Permissions, approvals &amp; reach</h1>
+<p class="doc-sub">// what an agent may do, and what still stops it</p>
+
+<h2 id="three-settings">Three settings decide what an agent may do</h2>
+<p>An agent&rsquo;s power comes from three settings that work together:</p>
+<ul>
+  <li><b>Placed gear</b> grants its tools: a signal dish for the web, a cabinet for files, a workbench for a
+  terminal (see <a href="station.html#placed-gear-is-real-capability">Station &amp; capabilities</a>).</li>
+  <li><b>The approval mode</b> decides whether a risky step stops to ask you first.</li>
+  <li><b>The reach</b> decides which files and which machine those tools work on.</li>
+</ul>
+<p>Set the approval mode and the reach for one agent in <b>CREW &rsaquo; AGENTS &rsaquo; CONFIG</b>.
+<b>SETTINGS &rsaquo; PERMISSIONS</b> holds the same rules for the whole station and for each agent.</p>
+<p>The autonomy dial in <b>SETTINGS &rsaquo; AUTONOMY</b> also has a <b>REACH</b>, but it is a different
+setting: it limits what unattended work may do. See <a href="#two-reaches">Two settings called reach</a>.</p>
+
+<h2 id="approval-mode">Approval mode: ask, or Full Access</h2>
+<p>An agent either asks first or doesn&rsquo;t. The dossier shows two choices:</p>
+<table>
+<tr><th>Choice</th><th>What it does</th></tr>
+<tr><td><b>ASK FOR APPROVAL</b></td><td>Stops to check with you before it writes, runs a command or reaches out. Respects the agent&rsquo;s reach.</td></tr>
+<tr><td><b>FULL POWER</b></td><td>Never asks. Notices and approval cards call this <b>Full Access</b>. What it reaches depends on the reach (below). <code>/yolo</code> is the shortcut.</td></tr>
+</table>
+<p>When an agent asks, the card in COMMS names the action. A command card offers <b>Approve once</b>,
+<b>This session</b> (that exact command, in the same folder, until the session ends), <b>Full access</b> and
+<b>Deny</b>. Cards for other actions can also offer <b>Always</b>.</p>
+<p>A station-wide switch, <b>FULL POWER OVERRIDE</b> (notices call it FULL BYPASS), lives in
+<b>SETTINGS &rsaquo; PERMISSIONS</b> under Advanced. It gives every agent Full Access at once.</p>
+
+<h2 id="reach">Reach: which files and which machine</h2>
+<p>The reach chooser shows a plain name with the technical name under it. Full Access changes what some
+reaches allow:</p>
+<table>
+<tr><th>Reach</th><th>When the agent asks first</th><th>With Full Access</th></tr>
+<tr><td><b>WHAT I PLACED</b><br>STATION GEAR</td><td>What you placed on the station floor, plus the project folders you approved.</td><td>The whole computer.</td></tr>
+<tr><td><b>MY PROJECT FOLDERS</b><br>TRUSTED PROJECT</td><td>Its own workspace plus the project folders you approved. New agents start here.</td><td>Turning Full Access on moves the agent to MY WHOLE COMPUTER. If you pick MY PROJECT FOLDERS again afterwards, it never asks but stays in those folders.</td></tr>
+<tr><td><b>MY WHOLE COMPUTER</b><br>THIS COMPUTER</td><td>The whole computer, asking before risky steps. Choosing it asks you to confirm.</td><td>The whole computer without asking, protected files included.</td></tr>
+<tr><td><b>NOTHING OF MINE</b><br>SAFE CELL</td><td>None of your files: it works in a sealed container that holds only its workspace.</td><td>Its commands are refused. StarNet never moves a Safe Cell agent onto this computer; turn Full Access off, or pick MY WHOLE COMPUTER.</td></tr>
+<tr><td><b>ANOTHER MACHINE</b><br>REMOTE SSH</td><td>None of your files: commands run in its folder on a machine you point it at.</td><td>Any command on that machine, and nothing on this computer.</td></tr>
+</table>
+
+<h2 id="turning-full-access-on">Turning Full Access on</h2>
+<ul>
+  <li><b>One confirmation.</b> Full Access is given in a &ldquo;StarNet &mdash; &hellip;&rdquo; dialog,
+  wherever you turn it on: a card&rsquo;s <b>Full access</b> key, the dossier&rsquo;s approval choice, or
+  <code>/yolo on</code>.</li>
+  <li><b>MY PROJECT FOLDERS moves to MY WHOLE COMPUTER.</b> The same confirmation moves the reach, and says so.
+  WHAT I PLACED, NOTHING OF MINE and ANOTHER MACHINE are never moved. If you decline, both the approval mode
+  and the reach go back to what they were.</li>
+  <li><b>One card is enough.</b> Answering a card with Full access stops the asking for the rest of that run.
+  That run keeps the terminal, tools and desktop control it started with; the next run gets everything.</li>
+  <li><b>Turning it off</b> moves nothing and never asks.</li>
+</ul>
+
+<h2 id="what-still-asks">What still asks or is refused</h2>
+<ul>
+  <li><b>Lasting power is confirmed at the computer.</b> Turning on FULL POWER OVERRIDE, giving an agent Full
+  Access or a wider reach, trusting a project folder, approving a hook or plugin, turning on Remote, making a
+  phone or chat-owner pairing code and letting agents use a saved key unattended each open a StarNet dialog
+  that says what you are allowing. Decline and nothing changes. Lowering or removing anything never asks.</li>
+  <li><b>Saved logins and keys.</b> No setting lets the file tools read SSH and signing keys, cloud and
+  developer CLI logins, the operating system&rsquo;s credential store or browser profiles.</li>
+  <li><b>Protected files.</b> On MY PROJECT FOLDERS, <code>.env</code> files and anything inside
+  <code>.git</code> are refused to the file tools. With Full Access on MY WHOLE COMPUTER or WHAT I PLACED they
+  can be written.</li>
+  <li><b>Work that outside content started.</b> A run started by a webhook, a watched folder or a forwarded
+  message keeps two limits even on a Full Access agent: its commands are refused when nobody is watching, and
+  the file tools can neither read nor write <code>.env</code> files or anything inside <code>.git</code>.</li>
+  <li><b>An agent that asks first, after reading outside content.</b> Once a run has read a web page, an
+  email or a connector result, a risky file write asks first and names the file: a write outside its folders,
+  or to project instruction and auto-run files such as <code>AGENTS.md</code>, <code>package.json</code> or a
+  <code>Makefile</code>. The card offers only Approve once and Deny, and an unattended run is refused.</li>
+  <li><b>Sealed permission files.</b> The files that say what may run without asking are sealed by the
+  desktop app. A file changed outside StarNet, or an older copy put back, is read as its safe default (every
+  agent asks first), and StarNet keeps the changed file beside it as <code>&lt;file&gt;.unsealed-&lt;n&gt;</code>.
+  A station folder copied to another computer comes up with none of its permission files used, until you give
+  them again there.</li>
+</ul>
+
+<h2 id="shell-commands">Shell commands</h2>
+<p>These rules apply to every agent on this computer except one on Full Access with MY WHOLE COMPUTER. Agents
+on NOTHING OF MINE or ANOTHER MACHINE work in their own cell or machine instead.</p>
+<ul>
+  <li><b>A command is judged by the file it runs.</b> A refusal names the rule and the file.</li>
+  <li><b>Leaving the agent&rsquo;s folders is refused.</b> That includes <code>cd ..</code> or <code>cd /tmp</code>
+  out of them, a <code>..</code> that names a folder outside (<code>git -C ..</code>), and a line that would leave
+  the shell outside them for the next command. A <code>..</code> that stays inside runs:
+  <code>cd build &amp;&amp; cmake ..</code>.</li>
+  <li><b>Run a fetched script as its own command.</b> After <code>git pull</code>, <code>git checkout</code> of a
+  branch, <code>git clone</code>, a <code>tar</code> extraction, or a <code>curl</code> or <code>wget</code> that saves
+  a file, running a script or program by its path later in the same line is refused with &ldquo;run it as a
+  separate command&rdquo;. On Windows that includes <code>npm test</code>; on Mac and Linux
+  <code>git pull &amp;&amp; npm test</code> runs.</li>
+</ul>
+
+<h2 id="chat-apps-and-phones">Chat apps and phones</h2>
+<ul>
+  <li><b>Group chats get less reach.</b> A run that a group chat started, or that someone other than the owner
+  started from a chat app, reads only the agent&rsquo;s workspace and your trusted project folders, whatever its
+  own reach. Your direct messages and your paired phone keep the agent&rsquo;s full reach.</li>
+  <li><b>Approvals from a chat app are once or no.</b> Telegram shows Allow once and Deny; the other apps have
+  no approval buttons, so an ask-first agent&rsquo;s risky steps are refused there. Standing answers are given in
+  the StarNet window.</li>
+  <li><b>A new phone starts with ALWAYS ASK ticked</b> and stays off until you approve it in
+  <b>SETTINGS &rsaquo; REMOTE</b>.</li>
+</ul>
+<p>See <a href="guides/channels.html">Messaging channels</a> for pairing.</p>
+
+<h2 id="unattended-work-and-restores">Unattended work and restores</h2>
+<ul>
+  <li><b>Routines</b> run their terminal commands and scripts unattended only with the permissions you gave
+  them. Changing the agent&rsquo;s model drops those permissions until you give them again.</li>
+  <li><b>Restoring a recovery bundle</b> brings back no Full Access, wide reach or unattended permission. Every
+  agent asks first, agents on MY WHOLE COMPUTER, MY PROJECT FOLDERS or ANOTHER MACHINE go back to WHAT I PLACED,
+  hooks and plugins are asked about again, and each chat bot pairs its owner again. The notice names who
+  changed.</li>
+</ul>
+
+<h2 id="two-reaches">Two settings called reach</h2>
+<p>The agent&rsquo;s <b>reach</b> on this page decides which files and machine its tools work on. The
+<b>REACH</b> on the autonomy dial (<b>SETTINGS &rsaquo; AUTONOMY</b>) decides how far unattended work may go:</p>
+<table>
+<tr><th>Autonomy REACH</th><th>Unattended work may</th></tr>
+<tr><td><b>OBSERVE</b></td><td>Read and research only; it writes nothing.</td></tr>
+<tr><td><b>LOCAL ONLY</b></td><td>Build and write locally; nothing leaves the machine.</td></tr>
+<tr><td><b>SEND &amp; PUBLISH</b></td><td>Leave the machine: send, publish or contact outside services.</td></tr>
+</table>
+<p>Unattended work has to fit both. See <a href="autonomy.html">Autonomy controls</a>.</p>
+
+<nav class="doc-pager" aria-label="More in Station &amp; agents"><a class="pg prev" href="agents.html"><span class="pg-k">&larr; PREVIOUS</span><span class="pg-t">Agents, teams &amp; voice</span></a><a class="pg next" href="guides/goals.html"><span class="pg-k">NEXT &rarr;</span><span class="pg-t">Goals, quests &amp; XP</span></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-line">STARNET &middot; a living station of AI agents, doing real work in the dark</div>
+  <div class="footer-links">
+    <a href="../index.html">HOME</a>
+    <a href="https://github.com/androoAGI/starnet" target="_blank" rel="noopener">GITHUB</a>
+    <a href="https://github.com/androoAGI/starnet-releases/releases/latest" target="_blank" rel="noopener">RELEASES</a>
+    <a href="../pricing.html" data-pricing-link>PRICING</a>
+    <a href="index.html">DOCS</a>
+    <a href="../market.html">SKILLS</a>
+    <a href="../maps.html">MAPS</a>
+    <a href="help.html">HELP</a>
+    <a href="https://github.com/androoAGI/starnet/issues" target="_blank" rel="noopener">COMMUNITY</a>
+    <a href="../legal/privacy.html">PRIVACY</a>
+    <a href="../legal/terms.html">TERMS</a>
+    <a href="mailto:androo.agi@gmail.com">CONTACT</a>
+  </div>
+  <div class="footer-fine">MIT license &middot; &copy; <span id="year">2026</span> StarNet &middot; no telemetry, no tracking &mdash; <a href="../legal/privacy.html">we collect nothing</a></div>
+</footer>
+
+<script src="search-index.js?v=20260913-brand-nav"></script>
+<script src="search.js?v=20260913-brand-nav"></script>
+<script src="docs.js?v=20260913-brand-nav"></script>
+</body>
+</html>

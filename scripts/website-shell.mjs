@@ -44,6 +44,7 @@ export const NAV = [
     { url: 'docs/station.html', title: 'Station & capabilities', kind: 'Reference' },
     { url: 'docs/guides/crew.html', title: 'Set up your crew', kind: 'Guide' },
     { url: 'docs/agents.html', title: 'Agents, teams & voice', kind: 'Reference' },
+    { url: 'docs/permissions.html', title: 'Permissions, approvals & reach', kind: 'Reference' },
     { url: 'docs/guides/goals.html', title: 'Goals, quests & XP', kind: 'Guide' },
   ]},
   { id: 'workflows', group: 'Conveyor workflows', description: 'Send work between agents, route different jobs, and combine results.', items: [

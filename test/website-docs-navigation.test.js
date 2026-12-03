@@ -13,7 +13,7 @@ const ctx = {window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(site,'docs/search-index.js'),'utf8'),ctx);
 const index = ctx.window.SN_DOCS_INDEX;
 const pages = index.map(p=>'docs/'+p.u);
-A.eq(new Set(pages).size,24,'all 24 existing documentation URLs stay indexed once');
+A.eq(new Set(pages).size,25,'all 25 existing documentation URLs stay indexed once');
 A.eq(new Set(index.map(p=>p.g)).size,6,'docs are organized into six topics');
 let checkedLinks=0;
 for(const page of ['index.html',...pages]){
