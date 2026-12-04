@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The starnet terminal — StarNet Docs</title>
+<meta name="description" content="StarNet built-in capabilities, MCP connectors, isolated local stdio servers, messaging channels, and harness interoperability.">
+<link rel="canonical" href="https://starnetos.com/docs/connectors.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="docs.css?v=20260913-brand-nav">
+</head>
+<body class="docs-page" data-group="Connect your tools" data-group-id="connections" data-kind="Reference" data-title="The starnet terminal">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="crt-scan" aria-hidden="true"></div>
+<div class="crt-vignette" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../index.html" aria-label="StarNet home"><img src="../assets/starnet-logo-small.png" alt="StarNet" width="355" height="60"></a>
+  <nav class="topnav" aria-label="Site">
+    <a href="../index.html#station">Product</a>
+    <a href="index.html" class="on">Docs</a>
+    <a href="../market.html">Skills</a>
+    <a href="../maps.html">Maps</a>
+    <a href="../pricing.html" data-pricing-link>Pricing</a>
+    <a href="https://github.com/androoAGI/starnet" target="_blank" rel="noopener">GitHub<svg class="nav-external" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="12" height="12"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </nav>
+  <span class="topbar-right">
+    <a href="help.html">Help</a>
+    <a class="nav-download" href="../index.html#download">Download &darr;</a>
+  </span>
+</header>
+
+<div class="docs-shell">
+  <aside class="docs-side" id="docs-side">
+    <div class="side-home">Documentation</div>
+    <div class="side-search"><label class="sr-only" for="docs-search">Search docs</label><input id="docs-search" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" aria-controls="docs-results" aria-expanded="false"><kbd class="search-key" aria-hidden="true">/</kbd><div class="ss-results" id="docs-results" hidden></div><span id="docs-search-status" class="sr-only" role="status" aria-live="polite"></span></div>
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-nav">Browse documentation</button>
+    <nav id="side-nav" class="side-nav" aria-label="Docs">
+      <div class="side-quick">
+      <a href="index.html">Docs overview</a>
+      <a href="guides/index.html">Step-by-step guides</a>
+      </div>
+      <p class="side-label">Browse topics</p>
+    <details class="side-group">
+    <summary class="side-title">Start here</summary>
+    <a href="getting-started.html">Install &amp; first task</a>
+    <a href="providers.html">Models &amp; providers</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Station &amp; agents</summary>
+    <a href="station.html">Station &amp; capabilities</a>
+    <a href="guides/crew.html">Set up your crew</a>
+    <a href="agents.html">Agents, teams &amp; voice</a>
+    <a href="guides/goals.html">Goals, quests &amp; XP</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Conveyor workflows</summary>
+    <a href="guides/first-line.html">Build your first workflow</a>
+    <a href="guides/conveyors.html">Conveyor basics</a>
+    <a href="guides/filter.html">Filter &amp; route work</a>
+    <a href="guides/splitter-joiner.html">Split &amp; combine results</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Repeat &amp; automate</summary>
+    <a href="guides/routines.html">Create repeatable work</a>
+    <a href="skills.html">Skills &amp; routines reference</a>
+    <a href="guides/night-shift.html">Set up autonomy</a>
+    <a href="autonomy.html">Autonomy controls</a>
+    </details>
+    <details class="side-group" open>
+    <summary class="side-title">Connect your tools</summary>
+    <a href="connect-a-platform.html">Connect a service</a>
+    <a href="guides/channels.html">Messaging channels</a>
+    <a href="terminal.html" class="active" aria-current="page">The starnet terminal</a>
+    <a href="connectors.html">Connectors &amp; MCP reference</a>
+    <a href="migrating.html">From OpenClaw or Hermes</a>
+    </details>
+    <details class="side-group">
+    <summary class="side-title">Troubleshooting &amp; help</summary>
+    <a href="help.html">Help center</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="shortcuts.html">Keyboard shortcuts</a>
+    <a href="glossary.html">Glossary</a>
+    </details>
+    </nav>
+  </aside>
+  <main class="docs-main" id="main-content" tabindex="-1">
+<h1>The starnet terminal</h1>
+<p class="doc-sub">// the same station, from a terminal window</p>
+
+<h2 id="get-the-command">Get the command</h2>
+<p>The desktop app ships a <code>starnet</code> command beside it:</p>
+<table>
+<tr><th>Platform</th><th>The command</th></tr>
+<tr><td><b>Windows</b></td><td><code>%LOCALAPPDATA%\StarNet\bin\starnet.cmd</code></td></tr>
+<tr><td><b>macOS</b></td><td><code>/Applications/StarNet.app/Contents/Resources/bin/starnet</code></td></tr>
+</table>
+<p>You can just type <code>starnet</code> in a new terminal. The Windows installer puts that folder on your user
+<code>PATH</code> (the uninstaller takes it off). On macOS, StarNet links the command into
+<code>~/.local/bin</code> the first time it opens and adds that folder to <code>~/.zprofile</code> if no shell
+profile has it yet; set <code>STARNET_NO_CLI_LINK=1</code> to turn that off. From a source checkout, run
+<code>node bin/starnet.js</code>. <code>starnet --help</code> lists everything on this page.</p>
+
+<h2 id="the-dashboard">The dashboard</h2>
+<p>Run <code>starnet</code> with no arguments for a live dashboard of your station: the crew down the left
+(grouped as NEEDS YOU, WORKING and STANDING BY), the chosen agent&rsquo;s conversation beside it, and every
+approval as a card. It reads the same state the app does. On a station with no agent yet, it sets one up
+first: your Overseer, a model to think with, and its first interview.</p>
+<table>
+<tr><th>Keys</th><th>What they do</th></tr>
+<tr><td><kbd>tab</kbd> <kbd>shift</kbd>+<kbd>tab</kbd></td><td>Switch the agent shown in COMMS.</td></tr>
+<tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd> &middot; <kbd>pgup</kbd> <kbd>pgdn</kbd></td><td>Your earlier messages &middot; scroll COMMS.</td></tr>
+<tr><td><code>@name</code> message</td><td>Message another agent (it queues if that agent is busy).</td></tr>
+<tr><td><kbd>y</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>v</kbd></td><td>Answer the open ask: once, always, no, or view the full request first.</td></tr>
+<tr><td><kbd>1</kbd>&ndash;<kbd>6</kbd> or text</td><td>Answer an agent&rsquo;s open question.</td></tr>
+<tr><td><kbd>F1</kbd>&ndash;<kbd>F6</kbd></td><td>The pages STAT, CREW, COMMS, WORK, SKILLS and FLOOR (or <code>/stat</code>, <code>/crew</code>, <code>/work</code>, <code>/floor</code>). <kbd>esc</kbd> goes back.</td></tr>
+<tr><td><kbd>ctrl</kbd>+<kbd>c</kbd></td><td>Quit.</td></tr>
+</table>
+<p><b>FLOOR</b> shows the whole crew in one room: each agent at its desk while it works, with handoffs from the
+lead to its workers and back. It is drawn as ASCII art where the terminal can draw images, and as a text tree
+where it can&rsquo;t.</p>
+<p>The mouse works too: click an agent to open its chat, a tab for its page, or a card&rsquo;s key to answer it.
+Right-click an agent for its menu; <kbd>ctrl</kbd>+click opens a link or a file an agent wrote.
+<code>STARNET_MOUSE=0</code> keeps the terminal&rsquo;s own text selection instead.</p>
+
+<h2 id="folders">Which folder it works in</h2>
+<p><code>starnet</code> works in the trusted project you start it in. Started in a folder that isn&rsquo;t trusted
+yet, the dashboard asks <b>TRUST THIS FOLDER?</b>; <kbd>y</kbd> trusts it, the same as adding it
+under PROJECTS in the app. Your home folder is never asked about.</p>
+
+<h2 id="commands">Slash commands</h2>
+<p>Type <code>/</code> for the command menu: the terminal&rsquo;s own commands, your station&rsquo;s commands
+(such as <code>/goal</code>, <code>/queue</code>, <code>/loop</code> and <code>/steer</code>), your own commands, and each
+skill as <code>/&lt;skill&gt; &lt;task&gt;</code>. A message you type while a conversation is still running waits its
+turn.</p>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>/connect [provider]</code></td><td>Add an AI service from the same list as <b>SETTINGS &rsaquo; AI &amp; MODELS</b>: sign in (ChatGPT, Grok, Kimi, Claude Code), link StarNet credits, use Ollama, or paste an API key. A pasted key is hidden as you type, checked with the service first, and kept where the app keeps keys.</td></tr>
+<tr><td><code>/model [name]</code></td><td>Show or change the agent&rsquo;s model.</td></tr>
+<tr><td><code>/new</code> &middot; <code>/resume</code></td><td>A fresh conversation, or back to an earlier one.</td></tr>
+<tr><td><code>/stop</code> &middot; <code>/retry</code></td><td>Stop the shown agent&rsquo;s runs, or send your last message again.</td></tr>
+<tr><td><code>/split &lt;agent&gt; &hellip;</code></td><td>Talk to several agents at once, a pane each, side by side. <code>/split close</code> &middot; <code>/split off</code>.</td></tr>
+<tr><td><code>/usage</code></td><td>What each connected service last said is left (a Claude Code sign-in&rsquo;s limits, an API key&rsquo;s rate limits, your StarNet credit balance), and the tokens this station used in each subscription&rsquo;s plan window. Nothing is estimated.</td></tr>
+<tr><td><code>/flow</code> &middot; <code>/flow run &lt;name&gt; &lt;text&gt;</code></td><td>List workflows, or send one job down a workflow.</td></tr>
+<tr><td><code>/tools</code></td><td>What the agent can call.</td></tr>
+<tr><td><code>/skills</code></td><td>Its skills; run one with <code>/&lt;skill&gt; &lt;task&gt;</code>.</td></tr>
+<tr><td><code>/routine</code> &middot; <code>/cron on|off</code></td><td>Scheduled routines (list, create, pause), and the routine scheduler&rsquo;s state.</td></tr>
+<tr><td><code>/away</code></td><td>Work the agent builds on its away shift.</td></tr>
+<tr><td><code>/theme</code></td><td>Pick the colors: red (the default), amber, green, blue, purple or white. Kept for the next <code>starnet</code>; <code>STARNET_THEME=&lt;name&gt;</code> overrides it.</td></tr>
+<tr><td><code>/status</code> &middot; <code>/version</code></td><td>The agent, its model, its folder and the station &middot; the CLI and station versions.</td></tr>
+<tr><td><code>/help</code></td><td>Every command and key.</td></tr>
+</table>
+
+<h2 id="approvals">Approvals and Full Access</h2>
+<p>Answer an approval card with <kbd>y</kbd> (once), <kbd>a</kbd> (always) or <kbd>n</kbd>.
+Command cards don&rsquo;t offer always. On other cards, always is applied once, with a note saying where to confirm it for good,
+unless this terminal started the station.</p>
+<p><code>/yolo on</code> gives the agent Full Access, which is always confirmed. On a station run by the desktop
+app, confirm it in the app. A station started without the desktop app prints a six-digit code in its own
+terminal: type <code>/yolo on &lt;code&gt;</code> (the code works once, for two minutes). If this
+<code>starnet</code> started that station itself, it receives the code and confirms for you.</p>
+
+<h2 id="with-the-app-closed">With the app closed</h2>
+<p>StarNet doesn&rsquo;t have to be open. With it closed, <code>starnet</code> starts it in the background: the same
+station with your keys (they stay in the app&rsquo;s keychain), and no window opens; the tray icon shows it is
+running. When the last <code>starnet</code> session ends it closes again, unless routines are armed or StarNet is
+set to stay in the tray. Opening StarNet while it runs shows that same station. On macOS, open it from its
+menu-bar icon (<b>Open StarNet</b>), since a Dock click doesn&rsquo;t bring that window back yet.</p>
+
+<h2 id="one-shot-commands">One-shot commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>starnet -p "&lt;task&gt;"</code></td><td>Run one task and stream the answer to stdout (<code>starnet run</code> does the same; <code>-p -</code> reads the task from stdin).</td></tr>
+<tr><td><code>starnet ls</code></td><td>Every agent: its status, what it is doing now, and its open asks.</td></tr>
+<tr><td><code>starnet approve [agent]</code> &middot; <code>deny [agent]</code></td><td>Allow or refuse the oldest open ask (of that agent).</td></tr>
+<tr><td><code>starnet watch</code></td><td>The station&rsquo;s live events, one line each (<code>--json</code>: one object each).</td></tr>
+<tr><td><code>starnet flow</code></td><td>List workflows; <code>flow run &lt;name&gt; "&lt;text&gt;"</code> sends one job and waits.</td></tr>
+<tr><td><code>starnet status</code></td><td>Is a station reachable? Its version, workspace and providers (names only).</td></tr>
+<tr><td><code>starnet doctor</code></td><td>The station&rsquo;s diagnostics report.</td></tr>
+</table>
+
+<h2 id="scripting">Scripting with -p</h2>
+<p>Useful options for <code>starnet -p</code>: <code>--agent &lt;id&gt;</code>, <code>--model &lt;slug&gt;</code>,
+<code>--cwd &lt;dir&gt;</code>, <code>--timeout &lt;sec&gt;</code>, and <code>--json</code> for one result object with the
+run&rsquo;s receipt instead of streamed text. Outside the dashboard, approval prompts are denied unless you pass
+<code>--yes</code>.</p>
+<table>
+<tr><th>Exit code</th><th>Meaning</th></tr>
+<tr><td>0</td><td>Done.</td></tr>
+<tr><td>1</td><td>The run failed.</td></tr>
+<tr><td>2</td><td>Usage error.</td></tr>
+<tr><td>3</td><td>No station, or not configured.</td></tr>
+<tr><td>4</td><td>Stopped: Ctrl-C, <code>--timeout</code> or a STOP.</td></tr>
+<tr><td>5</td><td>Did not finish: it asked a question, was cut short, hit a spend or step limit, replied empty or was refused (<code>--json</code> names which).</td></tr>
+<tr><td>6</td><td>Nothing to answer.</td></tr>
+</table>
+<p>Keys are never taken on the command line. A station the terminal attaches to uses what it already has; one
+it has to start for itself reads keys from the environment (such as <code>OPENAI_API_KEY</code>) or from a
+ChatGPT sign-in already stored in its workspace.</p>
+
+<h2 id="look">How it looks</h2>
+<p>The dashboard needs a terminal of at least 46 &times; 16. Where the terminal draws Sixel images (Windows
+Terminal, WezTerm, iTerm2) the StarNet logo and the station camera appear as images, and braille dots elsewhere;
+<code>STARNET_LOGO=dots|ascii|plain</code> picks one, and <code>NO_COLOR=1</code> drops color.</p>
+
+<nav class="doc-pager" aria-label="More in Connect your tools"><a class="pg prev" href="guides/channels.html"><span class="pg-k">&larr; PREVIOUS</span><span class="pg-t">Messaging channels</span></a><a class="pg next" href="connectors.html"><span class="pg-k">NEXT &rarr;</span><span class="pg-t">Connectors &amp; MCP reference</span></a></nav>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-line">STARNET &middot; a living station of AI agents, doing real work in the dark</div>
+  <div class="footer-links">
+    <a href="../index.html">HOME</a>
+    <a href="https://github.com/androoAGI/starnet" target="_blank" rel="noopener">GITHUB</a>
+    <a href="https://github.com/androoAGI/starnet-releases/releases/latest" target="_blank" rel="noopener">RELEASES</a>
+    <a href="../pricing.html" data-pricing-link>PRICING</a>
+    <a href="index.html">DOCS</a>
+    <a href="../market.html">SKILLS</a>
+    <a href="../maps.html">MAPS</a>
+    <a href="help.html">HELP</a>
+    <a href="https://github.com/androoAGI/starnet/issues" target="_blank" rel="noopener">COMMUNITY</a>
+    <a href="../legal/privacy.html">PRIVACY</a>
+    <a href="../legal/terms.html">TERMS</a>
+    <a href="mailto:androo.agi@gmail.com">CONTACT</a>
+  </div>
+  <div class="footer-fine">MIT license &middot; &copy; <span id="year">2026</span> StarNet &middot; no telemetry, no tracking &mdash; <a href="../legal/privacy.html">we collect nothing</a></div>
+</footer>
+
+<script src="search-index.js?v=20260913-brand-nav"></script>
+<script src="search.js?v=20260913-brand-nav"></script>
+<script src="docs.js?v=20260913-brand-nav"></script>
+</body>
+</html>

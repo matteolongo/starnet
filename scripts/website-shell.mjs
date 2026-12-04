@@ -61,6 +61,7 @@ export const NAV = [
   { id: 'connections', group: 'Connect your tools', description: 'Connect services, message your station, or work with another harness.', items: [
     { url: 'docs/connect-a-platform.html', title: 'Connect a service', kind: 'Guide' },
     { url: 'docs/guides/channels.html', title: 'Messaging channels', kind: 'Guide' },
+    { url: 'docs/terminal.html', title: 'The starnet terminal', kind: 'Reference' },
     { url: 'docs/connectors.html', title: 'Connectors & MCP reference', kind: 'Reference' },
     { url: 'docs/migrating.html', title: 'From OpenClaw or Hermes', kind: 'Guide' },
   ]},
